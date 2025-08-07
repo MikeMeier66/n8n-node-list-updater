@@ -1,0 +1,22 @@
+name: Update n8n Node List Gist
+
+on:
+  schedule:
+    - cron:  '0 3 * * *'   # Täglich um 3 Uhr nachts UTC
+  workflow_dispatch:
+
+jobs:
+  update-gist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download nodes.json from n8n
+        run: |
+          curl -sL https://raw.githubusercontent.com/n8n-io/n8n/master/packages/nodes-base/nodes.json -o nodes.json
+
+      - name: Update Gist with latest node list
+        uses: exuanbo/actions-deploy-gist@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          gist_id: 0feaea3357d800021e742e402fd1aa6d    # <== DEINE GIST-ID eintragen!
+          file_path: nodes.json
+          file_type: text
