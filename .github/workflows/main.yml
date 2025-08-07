@@ -16,7 +16,7 @@ jobs:
       - name: Update Gist with latest node list
         uses: exuanbo/actions-deploy-gist@v1
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token:  ${{ secrets.GIST_TOKEN }}
           gist_id: 0feaea3357d800021e742e402fd1aa6d    # <== DEINE GIST-ID eintragen!
           file_path: nodes.json
           file_type: text
